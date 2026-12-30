@@ -1,0 +1,29 @@
+{
+  "random_state": 42,
+  "train_rows": 5629,
+  "test_rows": 1408,
+  "primary_model": {
+    "name": "RandomForestRegressor",
+    "best_params": {
+      "regressor__max_depth": 10,
+      "regressor__min_samples_split": 5,
+      "regressor__n_estimators": 100
+    },
+    "cv_mae": 0.2349,
+    "mae": 0.236,
+    "rmse": 0.3354,
+    "r2": 0.4563
+  },
+  "comparison_model": {
+    "name": "HistGradientBoostingRegressor",
+    "best_params": {
+      "regressor__learning_rate": 0.05,
+      "regressor__max_depth": 6,
+      "regressor__max_iter": 100
+    },
+    "cv_mae": 0.2323,
+    "mae": 0.2346,
+    "rmse": 0.3317,
+    "r2": 0.4682
+  }
+}

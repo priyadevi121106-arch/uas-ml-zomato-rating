@@ -1,0 +1,5 @@
+model,mae,rmse,r2,cv_mae
+"Random Forest
+(Utama)",0.236,0.3354,0.4563,0.2349
+"HistGradientBoosting
+(Pembanding)",0.2346,0.3317,0.4682,0.2323

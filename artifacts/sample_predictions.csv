@@ -1,0 +1,4 @@
+avg cost (two people),num of ratings,online_order,table booking,actual_rating,predicted_rating,abs_error
+400.0,9,No,No,3.3,3.3,0.0
+500.0,11,No,No,3.5,3.334,0.166
+1200.0,224,No,No,1.8,4.128,2.328
