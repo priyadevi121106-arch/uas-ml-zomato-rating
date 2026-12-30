@@ -89,4 +89,4 @@ $PY = "C:\laragon\bin\python\python-3.10\python.exe"
 
 - **Keterbatasan:** Belum mencakup kualitas rasa makanan, kebersihan, kecepatan staf, lokasi area rinci, maupun sentimen teks ulasan.
 - **Saran pengembangan:** Menambahkan fitur `cuisines type`, `area`, dan ekstraksi fitur NLP dari ulasan pelanggan.
-- **Penggunaan AI:** Penyusunan draf dokumentasi, skrip presentasi, dan pengecekan format dibantu AI, dengan seluruh eksekusi kode, metrik, dan verifikasi dilakukan secara lokal.
+- **Penggunaan AI:** Penyusunan draf dokumentasi, , dan pengecekan format dibantu AI, dengan seluruh eksekusi kode, metrik, dan verifikasi dilakukan secara lokal.
