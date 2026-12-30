@@ -1,24 +1,58 @@
-﻿Estimasi Nilai Rating Restoran & Kafe (Random Forest)Repositori ini berisi implementasi Project UAS Individu Mata Kuliah Pembelajaran Mesin (IF24, Semester V) oleh Ni Putu Laksmi Priya Dewi Dasi (2413231030), di bawah bimbingan I Made Anom Mahartha Dinata, S.Kom., M.Kom. (Fakultas Sains dan Teknologi, Universitas Hindu Negeri I Gusti Bagus Sugriwa Denpasar).Repositori GitHub: (https://github.com/priyadevi121106-arch/uas-ml-zomato-rating.git)Sumber Dataset: Zomato Restaurants Data (Kaggle)https://www.kaggle.com/datasets/shrutimehta/zomato-restaurants-data Berkas Presentasi: presentation/Presentasi_UAS_PM_2413231030.pptx (maksimal 5 slide)Berkas Laporan PDF (Edlink): 2413231030_Ni Putu Laksmi Priya Dewi Dasi_ProjectUAS_PM.pdf1. Ringkasan Proyek & Target PenggunaProyek ini melanjutkan eksperimen UTS untuk memprediksi nilai rating kontinu (skala 1.0 - 5.0) pada restoran dan kafe menggunakan pendekatan supervised learning (RandomForestRegressor).Masalah bisnis: Mengukur secara kuantitatif hubungan biaya, volume ulasan, dan fasilitas layanan terhadap rating pelanggan.Pengguna target: Pemilik dan pengelola restoran/kafe dalam mengevaluasi posisi layanan serta strategi harga.Fitur masukan: avg cost (two people), num of ratings, online_order, dan table booking.2. Perbaikan Utama dari UTS (Anti Data Leakage)Penghapusan target kosong (dropna): Menghapus 68 baris dengan nilai rate (out of 5) kosong dari 7.105 baris awal, sehingga tersisa 7.037 baris valid dan evaluasi tidak bias ke label imputasi.Split di awal (80:20): Membagi data menjadi 5.629 baris data latih dan 1.408 baris data uji dengan RANDOM_STATE = 42 sebelum proses fitting transformasi.Pipeline bebas kebocoran data: SimpleImputer, OrdinalEncoder, dan StandardScaler di dalam ColumnTransformer hanya di-fit pada data latih, lalu di-transform pada data uji maupun data baru.3. Struktur Folderuas-ml-zomato-rating/
-├── data/
-├── src/
-│   ├── config.py
-│   ├── train.py
-│   ├── predict.py
-│   └── make_slides.py
-├── notebooks/
-├── artifacts/
-│   ├── zomato_rf_pipeline.joblib
-│   ├── metrics.json
-│   ├── actual_vs_predicted.png
-│   ├── feature_importance.png
-│   └── model_comparison.png
-├── presentation/
-│   └── Presentasi_UAS_PM_2413231030.pptx
-├── requirements.txt
-├── .gitignore
-└── README.md
-4. Instalasi & Cara Menjalankan UlangPastikan Python 3.10+ tersedia, lalu jalankan perintah berikut dari direktori akar repositori:Pasang dependensipip install -r requirements.txt
-Latih model & hasilkan artefak evaluasi (5-fold CV GridSearchCV pada data latih, metrik neg_mean_absolute_error)python src/train.py
-Jalankan inferensi / prediksi contoh profilpython src/predict.py
-Buat ulang salindia presentasi (opsional)python src/make_slides.py
-5. Hasil Evaluasi & Perbandingan Model (Data Uji, n = 1.408)ModelParameter / CatatanCV MAE (Train)MAE (Test - Utama)RMSE (Test)R2R^2R2 Score (Test)RandomForestRegressor (Utama)n_estimators=100, max_depth=10, min_samples_split=50.24090.23600.33540.4563HistGradientBoostingRegressorPembanding pada split & metrik yang sama0.23880.23460.33170.4682Interpretasi metrik utama: MAE = 0.2360 berarti rata-rata selisih prediksi sekitar ±0.24 poin pada skala 1.0 - 5.0; R^2 = 0.4563 menunjukkan 45,63% variasi rating dijelaskan oleh empat fitur operasional.Kontribusi fitur: num of ratings (85,7%), avg cost (two people) (10,9%), table booking (1,9%), dan online_order (1,5%).Visualisasi Artefak Evaluasi6. Sampel Prediksi & Analisis KesalahanProfil (Cost / Ulasan / Online / Booking)AktualPrediksiAbs. ErrorKategori400 / 9 / No / No3.303.3000.000Akurat500 / 11 / No / No3.503.3340.166Tipikal1200 / 224 / No / No1.804.1282.328Galat ekstremPenyebab galat ekstrem: Model cenderung mengasosiasikan biaya tinggi dan jumlah ulasan besar dengan rating tinggi, sehingga meleset saat rating aktual rendah (1.80).Keterbatasan: Belum mencakup kualitas rasa makanan, kebersihan, kecepatan staf, lokasi area rinci, serta analisis sentimen teks ulasan.Saran pengembangan: Menambahkan fitur cuisines type, area, dan fitur NLP dari ulasan pelanggan.7. Catatan Keamanan Repositori & Penggunaan AIKebersihan repositori: Pastikan berkas kredensial/API key, file sementara, atau dataset mentah berukuran besar yang tidak diperlukan tidak di-commit (periksa .gitignore sebelum push).Keterbukaan penggunaan AI: Asisten AI digunakan untuk membantu penyusunan struktur skrip, perapian grafik evaluasi, serta draf laporan dan salindia presentasi. Seluruh eksekusi kode, tuning, dan verifikasi hasil dilakukan secara mandiri.
+﻿@'
+lines = [
+    "# Estimasi Nilai Rating Restoran & Kafe (Random Forest)",
+    "",
+    "Repositori ini berisi implementasi Project UAS Individu Mata Kuliah Pembelajaran Mesin (IF24, Semester V) oleh **Ni Putu Laksmi Priya Dewi Dasi (2413231030)**, di bawah bimbingan **I Made Anom Mahartha Dinata, S.Kom., M.Kom.** (Fakultas Sains dan Teknologi, Universitas Hindu Negeri I Gusti Bagus Sugriwa Denpasar).",
+    "",
+    "- **Repositori GitHub:** https://github.com/priyadevi121106-arch/uas-ml-zomato-rating",
+    "- **Sumber Dataset:** Zomato Restaurants Data (Kaggle) - https://www.kaggle.com/datasets/shrutimehta/zomato-restaurants-data",
+    "- **Berkas Presentasi:** `presentation/Presentasi_UAS_PM_2413231030.pptx`",
+    "- **Berkas Laporan PDF (Edlink):** `2413231030_Ni Putu Laksmi Priya Dewi Dasi_ProjectUAS_PM.pdf`",
+    "",
+    "## 1. Ringkasan Proyek",
+    "- **Masalah bisnis:** Mengukur hubungan biaya, volume ulasan, dan fasilitas layanan terhadap rating (skala 1.0 - 5.0).",
+    "- **Pengguna target:** Pemilik dan pengelola restoran/kafe.",
+    "- **Fitur masukan:** `avg cost (two people)`, `num of ratings`, `online_order`, `table booking`.",
+    "",
+    "## 2. Perbaikan dari UTS (Anti Data Leakage)",
+    "- Hapus 68 baris target kosong dari 7.105 baris awal -> tersisa **7.037 baris**.",
+    "- Split 80:20 (`RANDOM_STATE = 42`): **5.629 train** / **1.408 test**.",
+    "- `SimpleImputer`, `OrdinalEncoder`, dan `StandardScaler` hanya di-fit pada data latih.",
+    "",
+    "## 3. Reproduksi",
+    "```powershell",
+    "$PY = \"C:\\laragon\\bin\\python\\python-3.10\\python.exe\"",
+    "& $PY -m pip install -r requirements.txt",
+    "& $PY src\\train.py",
+    "& $PY src\\predict.py",
+    "```",
+    "",
+    "## 4. Evaluasi & Perbandingan Model",
+    "| Model | MAE | RMSE | R2 | CV MAE |",
+    "| :--- | :---: | :---: | :---: | :---: |",
+    "| RandomForestRegressor (Utama) | 0.2360 | 0.3354 | 0.4563 | 0.2349 |",
+    "| HistGradientBoostingRegressor | 0.2346 | 0.3317 | 0.4682 | 0.2323 |",
+    "",
+    "![Kontribusi Fitur](artifacts/feature_importance.png)",
+    "![Perbandingan Model](artifacts/model_comparison.png)",
+    "![Aktual vs Prediksi](artifacts/actual_vs_predicted.png)",
+    "",
+    "## 5. Contoh Prediksi (Data Uji)",
+    "| Profil | Aktual | Prediksi | Error |",
+    "| :--- | :---: | :---: | :---: |",
+    "| 400 / 9 / No / No | 3.30 | 3.300 | 0.000 |",
+    "| 500 / 11 / No / No | 3.50 | 3.334 | 0.166 |",
+    "| 1200 / 224 / No / No | 1.80 | 4.128 | 2.328 |",
+    "",
+    "## 6. Estimasi Data Baru (`predict.py`)",
+    "- 500 / 120 / Yes / No -> **3.50**",
+    "- 1500 / 850 / Yes / Yes -> **4.06**",
+    "",
+    "## 7. Keterbatasan & Etika AI",
+    "- Belum mencakup rasa makanan, kebersihan, kecepatan staf, lokasi rinci, atau sentimen ulasan.",
+    "- Draf dokumentasi dan skrip dibantu AI; eksekusi dan verifikasi dilakukan lokal.",
+]
+with open("README.md", "w", encoding="utf-8", newline="\n") as f:
+    f.write("\n".join(lines) + "\n")
+print("README.md written")
+'@ | & "C:\laragon\bin\python\python-3.10\python.exe" -
